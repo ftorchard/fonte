@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1217">
+<meta name="theme-color" content="#111214">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fonte">
@@ -11,27 +11,39 @@
 <link rel="apple-touch-icon" href="icon.png">
 <title>Fonte</title>
 <style>
-:root{--bg:#0f1217;--s:#171b22;--s2:#1f2530;--l:#2a3240;--t:#e6eaf0;--m:#8c97a8;--a:#9fb2cc}
+:root{--bg:#111214;--s:#191a1d;--s2:#232428;--l:#313338;--t:#f1f1f2;--m:#999ca3;--a:#d4d6da}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 90px)}
-h1{font-size:30px;margin:6px 0 14px;letter-spacing:-.5px}h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--m);margin:22px 0 8px}
-.card{background:var(--s);border-radius:18px;padding:14px;margin-bottom:10px}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 100px)}
+h1{font-size:34px;line-height:1.1;margin:8px 0 18px;letter-spacing:-1px;font-weight:800}
+h2{font-size:17px;margin:28px 0 10px;letter-spacing:-.2px}
+.card{background:var(--s);border:1px solid #26282c;border-radius:20px;padding:16px;margin-bottom:12px}
 .row{display:flex;gap:8px;align-items:center}.row>.g{flex:1;min-width:0}
-.m{color:var(--m);font-size:13px}.big{font-size:24px;font-weight:700}
-button,input,select,textarea{font:inherit;color:var(--t);background:var(--s2);border:0;border-radius:12px;padding:10px 12px;min-height:44px}
+.m{color:var(--m);font-size:13px}.big{font-size:23px;font-weight:700;letter-spacing:-.4px}
+button,input,select,textarea{font:inherit;color:var(--t);background:var(--s2);border:1px solid transparent;border-radius:12px;padding:10px 12px;min-height:46px}
 input,select,textarea{font-size:16px;width:100%;min-width:0}
-button{cursor:pointer;font-weight:600}.pri{background:var(--a);color:var(--bg);width:100%;min-height:52px}
-.ghost{background:none;color:var(--m)}.on{background:var(--l);color:var(--a)}
-.set{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 40px 38px;gap:4px;margin:6px -6px 0}
-.set input,.set button{text-align:center;padding:6px 2px}.set.done input{background:var(--l);color:var(--a)}
-.step{display:flex;gap:2px;min-width:0}.step button{padding:0;min-width:22px;flex:none}.set .step input{flex:1;padding:0;font-weight:700;font-size:16px;letter-spacing:-.3px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid>.card{margin:0}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--s);border-top:1px solid var(--l);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
-nav button{flex:1;background:none;color:var(--m);font-size:13px}nav button.on{color:var(--a);background:var(--s2)}
-#toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:16px;right:16px;background:var(--a);color:var(--bg);border-radius:14px;padding:12px;font-weight:700;text-align:center;display:none;z-index:9}
-svg{width:100%;height:auto;display:block}.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px}.chips button{white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 2px;text-align:right;border-bottom:1px solid var(--l)}td:first-child,th:first-child{text-align:left}
-label{display:block;font-size:13px;color:var(--m);margin-top:8px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a)}
+button{cursor:pointer;font-weight:600}
+.pri{background:var(--t);color:var(--bg);width:100%;min-height:56px;border-radius:16px;font-weight:700;margin-bottom:12px}
+.ghost{background:none;color:var(--m)}.on{background:var(--l);color:var(--t)}
+.card.row>.ghost{font-size:14px;padding:10px 4px}
+.set{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px 0;border-top:1px solid var(--l)}
+.set>button:first-child{grid-row:span 2;padding:0;background:none;font-size:17px;color:var(--m)}.set>button.on:first-child{background:var(--l);color:var(--t)}
+.set>input{text-align:center}.set>button:last-child{background:var(--s2)}
+.set.done input{background:transparent;border-color:var(--l)}.set.done>button:last-child{background:var(--a);color:var(--bg)}
+.step{display:flex;align-items:center;background:var(--s2);border-radius:12px;min-width:0}
+.step button{flex:none;width:38px;padding:0;background:none;font-size:22px;font-weight:400;color:var(--m)}
+.set .step input{flex:1;padding:0;border:0;background:none;text-align:center;font-size:20px;font-weight:700}
+.head{display:grid;grid-template-columns:28px 1fr 1fr;gap:8px;margin:14px 0 6px;text-align:center;font-size:12px;color:var(--m)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid>.card{margin:0}.grid b{font-size:19px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--s);border-top:1px solid var(--l);padding:6px 6px calc(env(safe-area-inset-bottom) + 4px)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:#6f7279;font-size:11px;padding:6px 0}
+nav button.on{background:none;color:var(--t)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:16px;right:16px;background:var(--t);color:var(--bg);border-radius:14px;padding:14px;font-weight:700;text-align:center;display:none;z-index:9}
+svg{width:100%;height:auto;display:block}.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}.chips button{white-space:nowrap;border-radius:99px;min-height:40px;padding:6px 16px}
+.chips button.on{background:var(--t);color:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 2px;text-align:right;border-bottom:1px solid var(--l)}th{color:var(--m);font-weight:500}tr:last-child td{border:0}td:first-child,th:first-child{text-align:left}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
 </style>
 </head>
 <body>

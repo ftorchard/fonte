@@ -80,7 +80,7 @@ const screens={
  home(){const w=totals(...weeks(1)[0]);
   return`<h1>Fonte</h1>${S.draft?btn('resume','Reprendre : '+esc(S.draft.name),'pri'):''}
   <div class="card m">Cette semaine : ${w.n} séance(s) · ${w.sets} séries · ${fmt(w.min,0)} min de cardio</div>
-  ${S.tpl.map(t=>{const l=sorted().reverse().find(s=>s.tid===t.id);return`<div class="card row"><div class="g"><div class="big">${esc(t.name)}</div><div class="m">${t.ex.length} exo(s) · ${l?'dernière le '+day(l.start):'jamais faite'}</div></div>${btn('edit','Modifier','ghost',`data-v="${esc(t.id)}"`)}${btn('start','Go','on',`data-v="${esc(t.id)}"`)}</div>`}).join('')}
+  ${S.tpl.map(t=>{const l=sorted().reverse().find(s=>s.tid===t.id);return`<div class="card row"><div class="g"><div class="big">${esc(t.name)}</div><div class="m">${t.ex.length} exo(s) · ${l?'dernière le '+day(l.start):'jamais faite'}</div></div>${btn('edit','Modifier','ghost',`data-v="${esc(t.id)}"`)}${btn('start','Démarrer','on',`data-v="${esc(t.id)}"`)}</div>`}).join('')}
   <div class="row">${btn('newtpl','+ Séance type','g')}${btn('start','Séance libre','g')}</div>`},
  edit(){const t=S.tpl.find(t=>t.id===V.id);
   return`<h1>${esc(t.name)}</h1><label>Nom</label><input data-c="tname" value="${esc(t.name)}">
@@ -91,9 +91,10 @@ const screens={
   return`<h1>${esc(d.name)}</h1><div class="m">${day(d.start)} · charge en kg, reps, RPE · E = échauffement</div>
   ${d.ex.map((e,i)=>{const p=previous(e.x,d.tid),r=records(e.x);return`<div class="card"><div class="row"><b class="g">${esc(exo(e.x).name)}</b>${btn('sup','↑','ghost',`data-v="${i}"`)}${btn('srm','✕','ghost',`data-v="${i}"`)}</div>
   <div class="m">${e.target?'Objectif : '+esc(e.target)+'<br>':''}${p?`Dernière (${day(p.s.start)}) : ${p.sets.map(setTxt).join(' · ')}`:'Première fois'}${r?`<br>Records : ${fmt(r.w,2)} kg × ${r.repsAtW} · ${r.reps} reps · 1RM est. ${fmt(r.rm)} kg`:''}</div>
+  <div class="head"><span>Série</span><span>Poids (kg)</span><span>Reps</span></div>
   ${e.sets.map((s,j)=>`<div class="set ${s.done?'done':''}">${btn('wu',s.wu?'E':e.sets.slice(0,j+1).filter(x=>!x.wu).length,s.wu?'on':'ghost',`data-i="${i}" data-j="${j}" aria-label="Échauffement"`)}
    ${['w','r'].map(k=>`<div class="step">${btn('step','−','',`data-i="${i}" data-j="${j}" data-k="${k}" data-v="-1"`)}<input inputmode="${k==='w'?'decimal':'numeric'}" data-c="set" data-i="${i}" data-j="${j}" data-k="${k}" value="${s[k]}" placeholder="${k==='w'?'kg':'reps'}">${btn('step','+','',`data-i="${i}" data-j="${j}" data-k="${k}" data-v="1"`)}</div>`).join('')}
-   <input inputmode="decimal" data-c="set" data-i="${i}" data-j="${j}" data-k="rpe" value="${s.rpe}" placeholder="RPE">${btn('done','✓',s.done?'on':'',`data-i="${i}" data-j="${j}"`)}</div>`).join('')}
+   <input inputmode="decimal" data-c="set" data-i="${i}" data-j="${j}" data-k="rpe" value="${s.rpe}" placeholder="RPE">${btn('done',s.done?'✓ Validée':'Valider','',`data-i="${i}" data-j="${j}"`)}</div>`).join('')}
   <div class="row">${btn('addset','+ Série','ghost g',`data-i="${i}"`)}${btn('delset','− Série','ghost g',`data-i="${i}"`)}${btn('plates','Disques','ghost g',`data-i="${i}"`)}</div>
   <input data-c="enote" data-i="${i}" value="${esc(e.note)}" placeholder="Note (réglage machine, sensations…)"></div>`}).join('')}
   ${picker('sadd')}<textarea data-c="snote" placeholder="Note de séance">${esc(d.note)}</textarea>
@@ -134,7 +135,7 @@ const screens={
 function pace(c){const s=Math.round(c.min*60/c.km);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function render(){if(V.tab==='session'&&!S.draft)V.tab='home';
  document.getElementById('app').innerHTML=screens[V.tab]();
- document.getElementById('nav').innerHTML=[['home','Muscu'],['cardio','Cardio'],['stats','Stats'],['more','Réglages']].map(([k,l])=>btn('go',l,V.tab===k||(k==='home'&&['edit','session'].includes(V.tab))?'on':'',`data-v="${k}"`)).join('')}
+ document.getElementById('nav').innerHTML=[['home','Muscu','M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12'],['cardio','Cardio','M3 12h4l3-7 4 14 3-7h4'],['stats','Stats','M5 20v-7M12 20V4M19 20v-11'],['more','Réglages','M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4']].map(([k,l,p])=>btn('go',`<svg viewBox="0 0 24 24"><path d="${p}"/></svg>${l}`,V.tab===k||(k==='home'&&['edit','session'].includes(V.tab))?'on':'',`data-v="${k}"`)).join('')}
 function go(tab,extra){V={...V,tab,...extra};render();scrollTo(0,0)}
 
 function newSets(x,tid,count){const p=previous(x,tid);return[...Array(count)].map((_,i)=>{const s=p&&(p.sets[i]||p.sets[p.sets.length-1]);return{w:s?s.w:'',r:s?s.r:'',rpe:'',wu:false,done:false}})}
