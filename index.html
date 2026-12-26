@@ -44,6 +44,13 @@ svg{width:100%;height:auto;display:block}.chips{display:flex;gap:6px;overflow-x:
 .chips button.on{background:var(--t);color:var(--bg)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 2px;text-align:right;border-bottom:1px solid var(--l)}th{color:var(--m);font-weight:500}tr:last-child td{border:0}td:first-child,th:first-child{text-align:left}
 label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+.ex{padding:8px 10px}.ex .row>button{min-height:34px;padding:2px 8px}.ex .m{font-size:12px;line-height:1.4}
+.ex .set{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 40px 40px;gap:4px;padding:2px 0;border:0}
+.ex .set>button:first-child{grid-row:auto;font-size:14px}.ex .set>button,.ex .set>input,.ex .step{min-height:38px;height:38px;border-radius:10px}
+.ex .set>input,.ex .set>button{padding:0}.ex .step button{width:28px;min-height:38px;font-size:19px}.ex .set .step input{font-size:17px;min-height:36px;height:36px;letter-spacing:-.3px}
+.ex .head{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 40px 40px;gap:4px;margin:4px 0 0;font-size:11px}
+.ex .tools button{font-size:13px}.ex summary{list-style:none;color:var(--m);font-size:13px;font-weight:600;padding:8px}.ex details[open]{flex-basis:100%}
+.ex .tools{flex-wrap:wrap;gap:0}
 </style>
 </head>
 <body>

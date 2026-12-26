@@ -89,14 +89,13 @@ const screens={
   ${picker('tadd')}${btn('go','Terminé','pri','data-v="home"')}${btn('tdel','Supprimer cette séance type','ghost')}`},
  session(){const d=S.draft;
   return`<h1>${esc(d.name)}</h1><div class="m">${day(d.start)} · charge en kg, reps, RPE · E = échauffement</div>
-  ${d.ex.map((e,i)=>{const p=previous(e.x,d.tid),r=records(e.x);return`<div class="card"><div class="row"><b class="g">${esc(exo(e.x).name)}</b>${btn('sup','↑','ghost',`data-v="${i}"`)}${btn('srm','✕','ghost',`data-v="${i}"`)}</div>
-  <div class="m">${e.target?'Objectif : '+esc(e.target)+'<br>':''}${p?`Dernière (${day(p.s.start)}) : ${p.sets.map(setTxt).join(' · ')}`:'Première fois'}${r?`<br>Records : ${fmt(r.w,2)} kg × ${r.repsAtW} · ${r.reps} reps · 1RM est. ${fmt(r.rm)} kg`:''}</div>
-  <div class="head"><span>Série</span><span>Poids (kg)</span><span>Reps</span></div>
+  ${d.ex.map((e,i)=>{const p=previous(e.x,d.tid),r=records(e.x);return`<div class="card ex"><div class="row"><b class="g">${esc(exo(e.x).name)}</b>${btn('sup','↑','ghost',`data-v="${i}"`)}${btn('srm','✕','ghost',`data-v="${i}"`)}</div>
+  <div class="m">${e.target?'Objectif : '+esc(e.target)+' · ':''}${p?`Dernière (${day(p.s.start)}) : ${p.sets.map(setTxt).join(' · ')}`:'Première fois'}${r?`<br>Records : ${fmt(r.w,2)} kg × ${r.repsAtW} · ${r.reps} reps · 1RM est. ${fmt(r.rm)} kg`:''}</div>
+  <div class="head"><span>Série</span><span>Poids (kg)</span><span>Reps</span><span>RPE</span><span></span></div>
   ${e.sets.map((s,j)=>`<div class="set ${s.done?'done':''}">${btn('wu',s.wu?'E':e.sets.slice(0,j+1).filter(x=>!x.wu).length,s.wu?'on':'ghost',`data-i="${i}" data-j="${j}" aria-label="Échauffement"`)}
    ${['w','r'].map(k=>`<div class="step">${btn('step','−','',`data-i="${i}" data-j="${j}" data-k="${k}" data-v="-1"`)}<input inputmode="${k==='w'?'decimal':'numeric'}" data-c="set" data-i="${i}" data-j="${j}" data-k="${k}" value="${s[k]}" placeholder="${k==='w'?'kg':'reps'}">${btn('step','+','',`data-i="${i}" data-j="${j}" data-k="${k}" data-v="1"`)}</div>`).join('')}
-   <input inputmode="decimal" data-c="set" data-i="${i}" data-j="${j}" data-k="rpe" value="${s.rpe}" placeholder="RPE">${btn('done',s.done?'✓ Validée':'Valider','',`data-i="${i}" data-j="${j}"`)}</div>`).join('')}
-  <div class="row">${btn('addset','+ Série','ghost g',`data-i="${i}"`)}${btn('delset','− Série','ghost g',`data-i="${i}"`)}${btn('plates','Disques','ghost g',`data-i="${i}"`)}</div>
-  <input data-c="enote" data-i="${i}" value="${esc(e.note)}" placeholder="Note (réglage machine, sensations…)"></div>`}).join('')}
+   <input inputmode="decimal" data-c="set" data-i="${i}" data-j="${j}" data-k="rpe" value="${s.rpe}" placeholder="RPE">${btn('done','✓','',`data-i="${i}" data-j="${j}"`)}</div>`).join('')}
+  <div class="row tools">${btn('addset','+ Série','ghost g',`data-i="${i}"`)}${btn('delset','− Série','ghost g',`data-i="${i}"`)}${btn('plates','Disques','ghost g',`data-i="${i}"`)}<details ${e.note?'open':''}><summary>Note</summary><input data-c="enote" data-i="${i}" value="${esc(e.note)}" placeholder="Réglage machine, sensations…"></details></div></div>`}).join('')}
   ${picker('sadd')}<textarea data-c="snote" placeholder="Note de séance">${esc(d.note)}</textarea>
   ${btn('finish','Terminer la séance','pri')}${btn('cancel','Abandonner','ghost')}`},
  cardio(){const f=V.cf||{type:CARDIO[0],date:iso(now())},w=weeks(8),l=[...S.cardio].sort((a,b)=>b.date-a.date);
