@@ -93,7 +93,7 @@ const screens={
   <div class="m">${e.target?'Objectif : '+esc(e.target)+' · ':''}${p?`Dernière (${day(p.s.start)}) : ${p.sets.map(setTxt).join(' · ')}`:'Première fois'}${r?`<br>Records : ${fmt(r.w,2)} kg × ${r.repsAtW} · ${r.reps} reps · 1RM est. ${fmt(r.rm)} kg`:''}</div>
   <div class="head"><span>Série</span><span>Poids (kg)</span><span>Reps</span><span>RPE</span><span></span></div>
   ${e.sets.map((s,j)=>`<div class="set ${s.done?'done':''}">${btn('wu',s.wu?'E':e.sets.slice(0,j+1).filter(x=>!x.wu).length,s.wu?'on':'ghost',`data-i="${i}" data-j="${j}" aria-label="Échauffement"`)}
-   ${['w','r'].map(k=>`<div class="step">${btn('step','−','',`data-i="${i}" data-j="${j}" data-k="${k}" data-v="-1"`)}<input inputmode="${k==='w'?'decimal':'numeric'}" data-c="set" data-i="${i}" data-j="${j}" data-k="${k}" value="${s[k]}" placeholder="${k==='w'?'kg':'reps'}">${btn('step','+','',`data-i="${i}" data-j="${j}" data-k="${k}" data-v="1"`)}</div>`).join('')}
+   ${['w','r'].map(k=>`<input inputmode="${k==='w'?'decimal':'numeric'}" data-c="set" data-i="${i}" data-j="${j}" data-k="${k}" value="${s[k]}" placeholder="${k==='w'?'kg':'reps'}" aria-label="${k==='w'?'Poids en kg':'Répétitions'}">`).join('')}
    <input inputmode="decimal" data-c="set" data-i="${i}" data-j="${j}" data-k="rpe" value="${s.rpe}" placeholder="RPE">${btn('done','✓','',`data-i="${i}" data-j="${j}"`)}</div>`).join('')}
   <div class="row tools">${btn('addset','+ Série','ghost g',`data-i="${i}"`)}${btn('delset','− Série','ghost g',`data-i="${i}"`)}${btn('plates','Disques','ghost g',`data-i="${i}"`)}<details ${e.note?'open':''}><summary>Note</summary><input data-c="enote" data-i="${i}" value="${esc(e.note)}" placeholder="Réglage machine, sensations…"></details></div></div>`}).join('')}
   ${picker('sadd')}<textarea data-c="snote" placeholder="Note de séance">${esc(d.note)}</textarea>
@@ -154,7 +154,6 @@ const actions={
  sup:d=>{const i=+d.v,a=S.draft.ex;if(i){[a[i-1],a[i]]=[a[i],a[i-1]];save();render()}},
  srm:d=>{if(confirm('Retirer cet exercice ?')){S.draft.ex.splice(+d.v,1);save();render()}},
  wu:d=>{const s=S.draft.ex[d.i].sets[d.j];s.wu=!s.wu;save();render()},
- step:d=>{const s=S.draft.ex[d.i].sets[d.j];s[d.k]=Math.max(0,Math.round(((+s[d.k]||0)+d.v*(d.k==='w'?2.5:1))*100)/100);s.done=false;save();render()},
  done:d=>{const e=S.draft.ex[d.i],s=e.sets[d.j];if(!s.done&&!(s.r>0))return toast('Indique les reps');s.done=!s.done;save();
   if(s.done){const r=records(e.x);if(r&&!s.wu){if((s.w||0)>r.w)toast('Record de charge !');else if((s.w||0)===r.w&&s.r>r.repsAtW)toast('Record de reps à cette charge !');else if(e1rm({...s,w:+s.w||0})>r.rm)toast('Record de 1RM estimé !')}}render()},
  addset:d=>{const a=S.draft.ex[d.i].sets,l=a[a.length-1];a.push(l?{...l,done:false,wu:false}:{w:'',r:'',rpe:'',wu:false,done:false});save();render()},
@@ -194,6 +193,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)
 document.addEventListener('input',e=>{const t=e.target,c=t.dataset.c,d=S.draft;if(!d)return;
  if(c==='set'){const s=d.ex[t.dataset.i].sets[t.dataset.j];let v=num(t.value);if(v!==''&&t.dataset.k==='r')v=Math.round(v);if(v!==''&&t.dataset.k==='rpe')v=Math.min(v,10);s[t.dataset.k]=v}
  else if(c==='enote')d.ex[t.dataset.i].note=t.value;else if(c==='snote')d.note=t.value;else return;save()});
+/* toucher une case sélectionne sa valeur : il suffit de taper la nouvelle */
+document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset.c==='set')setTimeout(()=>t.select(),0)});
 document.addEventListener('change',e=>{const h=changes[e.target.dataset.c];if(h)h(e.target)});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
